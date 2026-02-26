@@ -15,8 +15,17 @@ let expence_list=document.getElementById("list");
 let expbtn=document.getElementById("expencebtn");
 
 expbtn.addEventListener("click",()=>{
-    let amt=inputamt.value;
+    let amt=inputamt.value.trim();
+    if(!amt || isNaN(amt)||Number(amt)<=0){
+        alert("Please enter a valid amount greater than 0");
+        return;
+    }
+        
     let descreption=inputdescreption.value;
+    if(!descreption.trim()){ 
+        alert("Please enter a description"); 
+        return;
+     }
     let type=select.value;
     let expid=Date.now();
     renderexpence(expid,amt,descreption,type)
@@ -49,6 +58,7 @@ function renderexpence(id,amt,descreption,type){
         li.innerHTML="";
         let newamt=document.createElement("input");
         newamt.value=amt;
+           
 
         let newdescreption=document.createElement("input");
         newdescreption.value=descreption;
@@ -70,6 +80,14 @@ function renderexpence(id,amt,descreption,type){
 
         // Update
         updatebtn.addEventListener("click",()=>{
+            if(!newamt.value || isNaN(newamt.value)||Number(newamt.value)<=0){
+            alert("Please enter a valid amount greater than 0");
+            return;
+            }
+            if(!newdescreption.value.trim()){ 
+                alert("Please enter a description"); 
+                return; 
+            }
             let savedexpences=JSON.parse(localStorage.getItem("expences"))||[];
             let updatedexpence=savedexpences.map((exp)=>{
                 if(exp.expid===id){
@@ -87,7 +105,7 @@ function renderexpence(id,amt,descreption,type){
             
 
             li.innerHTML="";
-            renderexpence(id,newamt.value,newdescreption.value,newselect.value);
+            
             let p=document.createElement("p");
             
             p.style.display="inline";
