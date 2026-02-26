@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>project 2</title>
+    <link rel="stylesheet" href="/project2/bootstrap.css">
+    <link rel="stylesheet" href="/project2/demo2.css">
+
+</head>
+<body>
+    <div class="container">
+        
+        <div class="row mt-5">
+            <h1 style="background-color: #4c85a6;">Expence Calculator</h1>
+            <div class="col" style="background-color: #c99ad6;">
+                <p class="d-inline fw-bold">Expence Amount:</p>
+                <input id="input-amt" type="number" placeholder="Enter  Amount" class="d-inline mt-2">
+                <p class="d-inline fw-bold">Expence description:</p>
+                <input id="input-descreption" type="text" placeholder="Enter  descreption" class="d-inline">
+                <p class="d-inline fw-bold">Expence Catogory:</p>
+                <select name="" id="expence-type">
+                    <option value="Food">Food</option>
+                    <option value="Fuel">Fuel</option>
+                    <option value="Transpotation">Transpotation</option>
+                    <option value="Accommodation">Accommodation</option>
+                    <option value="Health">Health</option>
+                    
+                </select>
+                <button id="expencebtn" type="submit fw-bold" class="mt-sm-4 btn btn-primary mb-lg-4 ms-3">Add Expence</button>
+
+
+            </div>
+        </div>
+    </div>
+    <div class="container mt-3 " id="container2">
+        <div class="row" style="background-color:#6ec5b2">
+            
+            <ul id="list" class="mt-5 mb-5">
+
+            </ul>
+               
+           
+        </div>
+    </div>
+</body>
+<script src="/project2/demo2.js"></script>
+</html>
